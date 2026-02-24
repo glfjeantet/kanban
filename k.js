@@ -44,14 +44,10 @@ document.addEventListener(
 
       item.addEventListener(
         "dragstart",
-        (event) => {
+        () => {
           dragged_item = item;
           item.classList.add("dragging");
           set_delete_mode(true);
-          if (event.dataTransfer !== null) {
-            event.dataTransfer.effectAllowed = "move";
-            event.dataTransfer.setData("text/plain", item.textContent);
-          }
         }
       );
 
